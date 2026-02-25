@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Futurama Quote of the Day</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="terminal-rail" aria-label="Planet Express terminal status">
+        <div class="rail-lights" aria-hidden="true">
+          <span class="light light-red"></span>
+          <span class="light light-amber"></span>
+          <span class="light light-green"></span>
+        </div>
+        <p class="rail-title">Planet Express Terminal PX-3000</p>
+        <p class="rail-status">Status: Online | Link: New New York</p>
+      </section>
+
+      <section class="hero">
+        <p class="badge">Planet Express Daily Feed</p>
+        <h1>Futurama Quote of the Day</h1>
+        <p class="subtitle">
+          Calendar-anchored to <strong>January 1, 2026</strong>, and ready for any future date.
+        </p>
+      </section>
+
+      <section class="whatif-module" aria-label="What-If machine terminal module">
+        <div class="whatif-display" id="whatifDisplay">
+          <img src="./assets/ui/what-if-machine.png" alt="The What-If machine from Futurama" />
+          <span class="whatif-scanline" aria-hidden="true"></span>
+        </div>
+        <div class="whatif-copy">
+          <p class="whatif-label">Simulation Console</p>
+          <h2>What-If Machine</h2>
+          <p>
+            Ask tomorrow's question: pick any date and the terminal computes that day's quote stream.
+          </p>
+          <div class="whatif-actions">
+            <button id="whatifAskBtn" type="button">Ask the Machine</button>
+          </div>
+          <p class="whatif-result" id="whatifResult">Machine standing by.</p>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Date controls">
+        <label for="quoteDate">Pick a date</label>
+        <input id="quoteDate" type="date" />
+        <div class="button-row">
+          <button id="prevBtn" type="button">Previous day</button>
+          <button id="todayBtn" type="button">Today</button>
+          <button id="nextBtn" type="button">Next day</button>
+          <button id="randomBtn" type="button">Random</button>
+          <button id="downloadBtn" type="button">Download card (PNG)</button>
+        </div>
+        <div class="button-row secondary">
+          <button id="copyLinkBtn" type="button">Copy date link</button>
+          <button id="speakBtn" type="button">Hear quote</button>
+          <button id="audioBtn" type="button" aria-pressed="true">Audio: On</button>
+          <button id="partyBtn" type="button" aria-pressed="false">Party mode</button>
+          <button id="favoriteBtn" type="button">Favorite</button>
+          <button id="surpriseBtn" type="button">Surprise burst</button>
+        </div>
+        <div class="utility-row">
+          <label for="searchInput">Search quote text / episode / character</label>
+          <input id="searchInput" type="search" placeholder="Try: Bender, Mars, love, robot..." />
+        </div>
+        <div class="utility-row">
+          <label for="themeSelect">Theme</label>
+          <select id="themeSelect">
+            <option value="planet">Planet Express Terminal</option>
+            <option value="neon">Neon Slurm</option>
+            <option value="sunset">Mars Sunset</option>
+            <option value="void">Deep Space</option>
+          </select>
+        </div>
+        <div class="character-filter" id="characterFilter" aria-label="Character filter"></div>
+      </section>
+
+      <section class="quote-card" aria-live="polite">
+        <img id="characterImage" src="" alt="" />
+        <div class="quote-content">
+          <p class="quote-date" id="displayDate"></p>
+          <blockquote id="quoteText"></blockquote>
+          <p class="speaker" id="speakerText"></p>
+          <p class="episode" id="episodeText"></p>
+          <p class="image-credit" id="imageCreditText"></p>
+          <div class="reaction-row" id="reactionRow">
+            <button class="reaction-btn" data-reaction="laugh" type="button">😂 LOL</button>
+            <button class="reaction-btn" data-reaction="mindblown" type="button">🤯 Mindblown</button>
+            <button class="reaction-btn" data-reaction="savage" type="button">🔥 Savage</button>
+            <p class="reaction-summary" id="reactionSummary"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="mini-game" aria-live="polite">
+        <h2>Guess The Speaker</h2>
+        <p id="guessPrompt">Who said this line?</p>
+        <div id="guessOptions" class="guess-options"></div>
+        <p id="guessResult" class="guess-result"></p>
+      </section>
+
+      <section class="meta-grid">
+        <article class="panel">
+          <h3>Favorites Vault</h3>
+          <p class="panel-hint">Tap a saved line to jump to it in the current filter.</p>
+          <div id="favoritesList" class="favorites-list"></div>
+        </article>
+        <article class="panel">
+          <h3>Streak + Achievements</h3>
+          <p id="streakText"></p>
+          <div id="achievementList" class="achievement-list"></div>
+        </article>
+      </section>
+
+      <p class="meta" id="metaText"></p>
+    </main>
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <dialog id="characterProfileModal" class="character-profile-modal" aria-labelledby="profileNameHeading">
+      <article class="character-profile-card">
+        <button id="profileCloseBtn" class="profile-close-btn" type="button" aria-label="Close character profile">
+          Close
+        </button>
+        <div class="profile-layout">
+          <img id="profileImage" src="" alt="" />
+          <div class="profile-content">
+            <p class="profile-kicker">Character profile</p>
+            <h2 id="profileNameHeading"></h2>
+            <p id="profileAliasText" class="profile-alias"></p>
+            <dl class="profile-facts">
+              <div>
+                <dt>Species</dt>
+                <dd id="profileSpecies"></dd>
+              </div>
+              <div>
+                <dt>Occupation</dt>
+                <dd id="profileOccupation"></dd>
+              </div>
+              <div>
+                <dt>Homeworld</dt>
+                <dd id="profileHomeworld"></dd>
+              </div>
+              <div>
+                <dt>Affiliation</dt>
+                <dd id="profileAffiliation"></dd>
+              </div>
+              <div>
+                <dt>Voice Actor</dt>
+                <dd id="profileVoice"></dd>
+              </div>
+            </dl>
+            <p id="profileSources" class="profile-sources"></p>
+          </div>
+        </div>
+      </article>
+    </dialog>
+
+    <script src="./data/quotes.js"></script>
+    <script src="./data/character_profiles.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

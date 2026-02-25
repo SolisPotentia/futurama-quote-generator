@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title">
+  <title>Nibbler portrait</title>
+  <rect width="320" height="320" fill="#f6f2e8"/>
+  <ellipse cx="160" cy="182" rx="100" ry="104" fill="#3d2a25"/>
+  <ellipse cx="130" cy="162" rx="24" ry="28" fill="#fff"/>
+  <ellipse cx="190" cy="162" rx="24" ry="28" fill="#fff"/>
+  <circle cx="130" cy="166" r="10" fill="#111"/>
+  <circle cx="190" cy="166" r="10" fill="#111"/>
+  <path d="M120 222 Q160 250 200 222" fill="none" stroke="#b5674c" stroke-width="10" stroke-linecap="round"/>
+  <rect x="84" y="258" width="152" height="62" rx="10" fill="#f7c242"/>
+</svg>

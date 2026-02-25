@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title">
+  <title>Amy Wong portrait</title>
+  <rect width="320" height="320" fill="#f9f1e8"/>
+  <ellipse cx="160" cy="176" rx="94" ry="108" fill="#f2d2b4"/>
+  <path d="M66 122 Q98 48 160 48 Q224 48 254 122 L226 116 Q206 86 160 86 Q114 86 94 116 Z" fill="#2f2f2f"/>
+  <ellipse cx="130" cy="172" rx="18" ry="22" fill="#fff"/>
+  <ellipse cx="190" cy="172" rx="18" ry="22" fill="#fff"/>
+  <circle cx="130" cy="174" r="7" fill="#111"/>
+  <circle cx="190" cy="174" r="7" fill="#111"/>
+  <path d="M126 232 Q160 248 194 232" fill="none" stroke="#8f4f39" stroke-width="8" stroke-linecap="round"/>
+  <rect x="84" y="258" width="152" height="62" rx="10" fill="#f18ab5"/>
+  <circle cx="114" cy="286" r="8" fill="#f7d1e2"/>
+  <circle cx="160" cy="286" r="8" fill="#f7d1e2"/>
+  <circle cx="206" cy="286" r="8" fill="#f7d1e2"/>
+</svg>

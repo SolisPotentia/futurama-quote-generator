@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title">
+  <title>Bender Bending Rodriguez portrait</title>
+  <rect width="320" height="320" fill="#f2f4f7"/>
+  <rect x="80" y="58" width="160" height="220" rx="54" fill="#b8c2cc" stroke="#6b7785" stroke-width="6"/>
+  <rect x="118" y="32" width="84" height="44" rx="20" fill="#b8c2cc" stroke="#6b7785" stroke-width="6"/>
+  <rect x="88" y="116" width="144" height="54" rx="14" fill="#fff" stroke="#6b7785" stroke-width="6"/>
+  <circle cx="130" cy="143" r="13" fill="#111"/>
+  <circle cx="190" cy="143" r="13" fill="#111"/>
+  <rect x="112" y="198" width="96" height="44" rx="8" fill="#f4d26b" stroke="#6b7785" stroke-width="5"/>
+  <path d="M120 220 H200" stroke="#6b7785" stroke-width="5"/>
+  <path d="M140 198 V242 M160 198 V242 M180 198 V242" stroke="#6b7785" stroke-width="4"/>
+</svg>
